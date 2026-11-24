@@ -1,22 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Большой коврик 80×30 см с прошитыми краями и нескользящей основой.">
-  <title>Коврик для стола Deskmat L — ShopProject</title>
+  <meta name="description" content="Большой коврик под клавиатуру и мышь: ровная поверхность, прошитые края и резиновая основа, которая не скользит по столу.">
+  <title>Коврик для стола Deskmat L | ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">К основному содержимому</a>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
+      <a class="site-header__logo" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>ShopProject
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle__icon" aria-hidden="true"></span> Меню
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li><a class="site-nav__link" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
@@ -24,47 +30,49 @@
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Хлебные крошки">
-        <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span>Deskmat L</span>
+  <main id="main-content" tabindex="-1">
+    <div class="container section">
+      <nav class="breadcrumbs" aria-label="Путь по сайту">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li aria-current="page">Deskmat L</li>
+        </ol>
       </nav>
-
       <article class="product-details">
-        <img class="product-details__image" src="images/mat.svg" alt="Коврик для стола Deskmat L">
-
-        <div class="product-details__content">
-          <h1 class="product-details__title">Коврик для стола Deskmat L</h1>
-          <p>Большой коврик под клавиатуру и мышь: ровная поверхность, прошитые края и резиновая основа, которая не скользит по столу.</p>
+        <div class="product-details__intro">
+          <p class="product-card__category">Коврики</p>
+          <h1>Коврик для стола Deskmat L</h1>
+          <p class="product-details__text">Большой коврик под клавиатуру и мышь: ровная поверхность, прошитые края и резиновая основа, которая не скользит по столу.</p>
           <p class="product-details__price">1&nbsp;290&nbsp;₽</p>
-
-          <h2>Характеристики</h2>
-          <dl class="spec-list">
-            <dt class="spec-list__term">Размер</dt>
-            <dd class="spec-list__desc">800 × 300 мм</dd>
-            <dt class="spec-list__term">Толщина</dt>
-            <dd class="spec-list__desc">3 мм</dd>
-            <dt class="spec-list__term">Верх</dt>
-            <dd class="spec-list__desc">плотная ткань</dd>
-            <dt class="spec-list__term">Основа</dt>
-            <dd class="spec-list__desc">натуральная резина</dd>
-            <dt class="spec-list__term">Края</dt>
-            <dd class="spec-list__desc">прошитые</dd>
-          </dl>
-
-          <div class="product-details__actions">
-            <a class="button" href="order.html?product=%D0%9A%D0%BE%D0%B2%D1%80%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D0%BE%D0%BB%D0%B0%20Deskmat%20L">Оформить заявку</a>
-            <a class="button button--secondary" href="catalog.html">Назад в каталог</a>
-          </div>
+          <a class="button" href="order.html?product=mat">Оформить заявку</a>
         </div>
+        <img class="product-details__image" src="images/mat.svg" alt="Коврик для стола Deskmat L"
+             width="800" height="500">
+        <section class="product-specs" aria-labelledby="specs-title">
+          <h2 id="specs-title">Характеристики</h2>
+          <div class="table-wrapper">
+            <table class="product-table">
+              <caption class="visually-hidden">Характеристики Deskmat L</caption>
+              <tbody>
+                <tr><th scope="row">Размер</th><td>800 × 300 мм</td></tr>
+                <tr><th scope="row">Толщина</th><td>3 мм</td></tr>
+                <tr><th scope="row">Верх</th><td>плотная ткань</td></tr>
+                <tr><th scope="row">Основа</th><td>натуральная резина</td></tr>
+                <tr><th scope="row">Края</th><td>прошитые</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </article>
+      <p class="return-link"><a href="catalog.html">Вернуться в каталог</a></p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p class="site-footer__text">&copy; 2026 ShopProject. Учебный проект.</p>
-      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <p><strong>ShopProject</strong> · Учебный магазин</p>
+      <p>Аксессуары для рабочего места</p>
     </div>
   </footer>
 </body>

@@ -1,22 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Лёгкая беспроводная мышь с датчиком 3200 DPI и тихими кнопками.">
-  <title>Беспроводная мышь Glide M2 — ShopProject</title>
+  <meta name="description" content="Лёгкая беспроводная мышь на каждый день: тихие кнопки, точный датчик и до двух месяцев работы без подзарядки.">
+  <title>Беспроводная мышь Glide M2 | ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">К основному содержимому</a>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
+      <a class="site-header__logo" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>ShopProject
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="nav-toggle__icon" aria-hidden="true"></span> Меню
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li><a class="site-nav__link" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
@@ -24,47 +30,49 @@
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Хлебные крошки">
-        <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span>Glide M2</span>
+  <main id="main-content" tabindex="-1">
+    <div class="container section">
+      <nav class="breadcrumbs" aria-label="Путь по сайту">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li aria-current="page">Glide M2</li>
+        </ol>
       </nav>
-
       <article class="product-details">
-        <img class="product-details__image" src="images/mouse.svg" alt="Беспроводная мышь Glide M2">
-
-        <div class="product-details__content">
-          <h1 class="product-details__title">Беспроводная мышь Glide M2</h1>
-          <p>Лёгкая беспроводная мышь на каждый день: тихие кнопки, точный датчик и до двух месяцев работы без подзарядки.</p>
+        <div class="product-details__intro">
+          <p class="product-card__category">Мыши</p>
+          <h1>Беспроводная мышь Glide M2</h1>
+          <p class="product-details__text">Лёгкая беспроводная мышь на каждый день: тихие кнопки, точный датчик и до двух месяцев работы без подзарядки.</p>
           <p class="product-details__price">2&nbsp;490&nbsp;₽</p>
-
-          <h2>Характеристики</h2>
-          <dl class="spec-list">
-            <dt class="spec-list__term">Датчик</dt>
-            <dd class="spec-list__desc">оптический, до 3200 DPI</dd>
-            <dt class="spec-list__term">Подключение</dt>
-            <dd class="spec-list__desc">Bluetooth и 2.4 ГГц</dd>
-            <dt class="spec-list__term">Автономность</dt>
-            <dd class="spec-list__desc">до 60 дней</dd>
-            <dt class="spec-list__term">Кнопки</dt>
-            <dd class="spec-list__desc">5, тихие</dd>
-            <dt class="spec-list__term">Вес</dt>
-            <dd class="spec-list__desc">78 г</dd>
-          </dl>
-
-          <div class="product-details__actions">
-            <a class="button" href="order.html?product=%D0%91%D0%B5%D1%81%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%BC%D1%8B%D1%88%D1%8C%20Glide%20M2">Оформить заявку</a>
-            <a class="button button--secondary" href="catalog.html">Назад в каталог</a>
-          </div>
+          <a class="button" href="order.html?product=mouse">Оформить заявку</a>
         </div>
+        <img class="product-details__image" src="images/mouse.svg" alt="Беспроводная мышь Glide M2"
+             width="800" height="500">
+        <section class="product-specs" aria-labelledby="specs-title">
+          <h2 id="specs-title">Характеристики</h2>
+          <div class="table-wrapper">
+            <table class="product-table">
+              <caption class="visually-hidden">Характеристики Glide M2</caption>
+              <tbody>
+                <tr><th scope="row">Датчик</th><td>оптический, до 3200 DPI</td></tr>
+                <tr><th scope="row">Подключение</th><td>Bluetooth и 2.4 ГГц</td></tr>
+                <tr><th scope="row">Автономность</th><td>до 60 дней</td></tr>
+                <tr><th scope="row">Кнопки</th><td>5, тихие</td></tr>
+                <tr><th scope="row">Вес</th><td>78 г</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </article>
+      <p class="return-link"><a href="catalog.html">Вернуться в каталог</a></p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p class="site-footer__text">&copy; 2026 ShopProject. Учебный проект.</p>
-      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <p><strong>ShopProject</strong> · Учебный магазин</p>
+      <p>Аксессуары для рабочего места</p>
     </div>
   </footer>
 </body>
