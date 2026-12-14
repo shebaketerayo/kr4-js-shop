@@ -282,7 +282,7 @@ function setupCatalog() {
       if (isEmpty && emptyDetails) {
         const query = searchInput ? searchInput.value.trim() : '';
         emptyDetails.textContent = query
-          ? `По запросу «${query}» и выбранным фильтрам товары не найдены.`
+          ? `По запросу "${query}" и выбранным фильтрам товары не найдены.`
           : 'По выбранным фильтрам подходящих товаров не найдено.';
       }
     }
@@ -354,7 +354,7 @@ function setupProductPage() {
     heading.textContent = 'Товар не найден';
 
     const text = document.createElement('p');
-    text.textContent = `Товар с идентификатором «${rawId}» отсутствует в каталоге.`;
+    text.textContent = `Товар с идентификатором "${rawId}" отсутствует в каталоге.`;
 
     const backLink = document.createElement('a');
     backLink.classList.add('button');

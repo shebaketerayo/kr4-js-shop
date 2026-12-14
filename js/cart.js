@@ -18,8 +18,7 @@ function writeStorageJson(key, value) {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Игнорируем ошибку, если хранилище недоступно в приватном режиме.
-  }
+      }
 }
 
 function showPageNotice(message) {
@@ -92,8 +91,7 @@ function savePromoCode(code) {
       window.localStorage.removeItem(PROMO_STORAGE_KEY);
     }
   } catch {
-    // Хранилище может быть недоступно.
-  }
+      }
 }
 
 function calculateDiscount(subtotal, promoCode) {
@@ -156,7 +154,7 @@ function addToCart(productId) {
 
   saveRawCart(rawCart);
   updateHeaderCounters();
-  showPageNotice(`Товар «${product.title}» добавлен в корзину.`);
+  showPageNotice(`Товар "${product.title}" добавлен в корзину.`);
   document.dispatchEvent(new CustomEvent('shop:cart-updated'));
   return true;
 }
@@ -203,7 +201,7 @@ function applyPromoCode(rawInput) {
   }
   const promo = PROMO_CODES[normalized];
   if (!promo) {
-    return { ok: false, message: `Промокод «${normalized}» не найден. Доступны: STUDY10, DESK500.` };
+    return { ok: false, message: `Промокод "${normalized}" не найден. Доступны: STUDY10, DESK500.` };
   }
   const subtotal = getCartSubtotal(getCartItems());
   if (subtotal < promo.minTotal) {
@@ -240,8 +238,8 @@ function toggleFavorite(productId) {
   updateHeaderCounters();
   showPageNotice(
     exists
-      ? `Товар «${product.title}» убран из избранного.`
-      : `Товар «${product.title}» добавлен в избранное.`
+      ? `Товар "${product.title}" убран из избранного.`
+      : `Товар "${product.title}" добавлен в избранное.`
   );
   document.dispatchEvent(new CustomEvent('shop:favorites-updated'));
   return !exists;
@@ -330,7 +328,7 @@ function setupCartPage() {
       minusBtn.type = 'button';
       minusBtn.classList.add('qty-control__btn');
       minusBtn.setAttribute('aria-label', `Уменьшить количество: ${item.title}`);
-      minusBtn.textContent = '−';
+      minusBtn.textContent = '-';
       minusBtn.addEventListener('click', () => updateCartQuantity(item.id, -1));
 
       const qtyValue = document.createElement('span');
@@ -356,7 +354,7 @@ function setupCartPage() {
       removeBtn.textContent = 'Удалить';
       removeBtn.addEventListener('click', () => {
         removeFromCart(item.id);
-        showPageNotice(`Товар «${item.title}» удалён из корзины.`);
+        showPageNotice(`Товар "${item.title}" удалён из корзины.`);
       });
 
       controls.append(qtyGroup, lineTotal, removeBtn);
@@ -370,7 +368,7 @@ function setupCartPage() {
 
     if (summary.discount > 0) {
       discountRowEl.hidden = false;
-      discountEl.textContent = `−${formatPrice(summary.discount)} (${summary.promoCode})`;
+      discountEl.textContent = `-${formatPrice(summary.discount)} (${summary.promoCode})`;
     } else {
       discountRowEl.hidden = true;
       discountEl.textContent = '';

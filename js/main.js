@@ -30,8 +30,7 @@ function setupTheme() {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
-      // Хранилище может быть недоступно.
-    }
+          }
   });
 }
 

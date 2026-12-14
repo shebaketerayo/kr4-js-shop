@@ -132,8 +132,7 @@ function clearOrderDraft() {
   try {
     window.localStorage.removeItem(ORDER_DRAFT_STORAGE_KEY);
   } catch {
-    // Хранилище может быть недоступно.
-  }
+      }
 }
 
 function restoreOrderDraft(form) {
@@ -175,10 +174,10 @@ function applyOrderQueryParams(form) {
       }
       if (form.elements.comment) {
         const lines = summary.items.map(
-          (item) => `${item.title} × ${item.quantity} (${formatPrice(item.price * item.quantity)})`
+          (item) => `${item.title} x ${item.quantity} (${formatPrice(item.price * item.quantity)})`
         );
         const promoText =
-          summary.discount > 0 ? ` Промокод ${summary.promoCode}: −${formatPrice(summary.discount)}.` : '';
+          summary.discount > 0 ? ` Промокод ${summary.promoCode}: -${formatPrice(summary.discount)}.` : '';
         form.elements.comment.value = `Состав корзины: ${lines.join(', ')}. Итого: ${formatPrice(
           summary.finalTotal
         )}.${promoText}`;
@@ -197,7 +196,7 @@ function renderOrderSuccess(container, payload) {
   title.textContent = `Заявка №${payload.orderNumber} подготовлена.`;
 
   const details = document.createElement('p');
-  details.textContent = `${payload.name}, подтверждение направлено на ${payload.email} (учебная имитация без отправки на сервер).`;
+  details.textContent = `${payload.name}, подтверждение направлено на ${payload.email}. Данные никуда не отправляются.`;
 
   container.append(title, details);
 
@@ -276,7 +275,7 @@ function setupOrderFormValidation() {
         statusBox.hidden = false;
         statusBox.classList.add('form-status--error');
         const msg = document.createElement('p');
-        msg.textContent = `Проверьте заполнение формы: найдено ошибок — ${errorEntries.length}.`;
+        msg.textContent = `Проверьте заполнение формы, ошибок: ${errorEntries.length}.`;
         statusBox.append(msg);
       }
 
@@ -366,7 +365,7 @@ function setupContactFormValidation() {
       statusBox.hidden = false;
       statusBox.classList.remove('form-status--error');
       statusBox.classList.add('form-status--success');
-      statusBox.textContent = `Спасибо, ${senderName}! Сообщение проверено (учебная имитация без отправки на сервер).`;
+      statusBox.textContent = `Спасибо, ${senderName}! Сообщение проверено. Данные никуда не отправляются.`;
     }
   });
 }
