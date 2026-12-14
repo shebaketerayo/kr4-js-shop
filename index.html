@@ -3,10 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Клавиатуры, мыши и коврики для учёбы и работы.">
+  <meta name="description" content="Клавиатуры, мыши, коврики и аксессуары для учёбы и работы.">
   <title>Аксессуары для рабочего места | ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -16,13 +21,21 @@
       <a class="site-header__logo" href="index.html">
         <span class="brand-mark" aria-hidden="true">S</span>ShopProject
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
-        <span class="nav-toggle__icon" aria-hidden="true"></span> Меню
-      </button>
+      <div class="site-header__controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span class="nav-toggle__icon" aria-hidden="true"></span> Меню
+        </button>
+      </div>
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html" aria-current="page">Главная</a></li>
           <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li>
+            <a class="site-nav__link" href="cart.html">
+              Корзина <span class="nav-badge" data-cart-count hidden>0</span>
+            </a>
+          </li>
           <li><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
@@ -30,17 +43,21 @@
     </div>
   </header>
 
+  <p class="page-notice" id="page-notice" role="status" aria-live="polite" hidden></p>
+
   <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
           <h1>Аксессуары для рабочего места</h1>
-          <p>Клавиатуры, мыши и коврики для учёбы и работы. Соберите удобное место для повседневных задач.</p>
-          <a class="button" href="catalog.html">Перейти в каталог</a>
+          <p>Клавиатуры, мыши, коврики и подставки для учёбы и работы. Выберите товары в каталоге и соберите корзину.</p>
+          <div class="form-actions">
+            <a class="button" href="catalog.html">Перейти в каталог</a>
+            <a class="button button--secondary" href="order.html">Оставить заявку</a>
+          </div>
         </div>
         <picture class="hero__picture">
-          <source type="image/webp" srcset="images/hero-400.webp 400w, images/hero-800.webp 800w,
-                                          images/hero-1200.webp 1200w"
+          <source type="image/webp" srcset="images/hero-400.webp 400w, images/hero-800.webp 800w, images/hero-1200.webp 1200w"
                   sizes="(min-width: 80rem) 36rem, (min-width: 48rem) 45vw, calc(100vw - 2rem)">
           <img src="images/hero.jpg" alt="Рабочий стол с монитором, клавиатурой и мышью"
                width="1680" height="1119" fetchpriority="high">
@@ -52,9 +69,9 @@
       <div class="container">
         <h2>Преимущества</h2>
         <ul class="advantages-list">
-          <li><strong>Легко выбрать</strong><span>Три вида аксессуаров, фильтр по категории и цене.</span></li>
-          <li><strong>Удобно сравнить</strong><span>Характеристики и цены указаны в карточках товаров.</span></li>
-          <li><strong>Просто оформить</strong><span>Товар подставляется в форму заявки при переходе из карточки.</span></li>
+          <li><strong>Удобный поиск и фильтры</strong><span>Живой поиск по названию, категории, сортировка и пагинация каталога.</span></li>
+          <li><strong>Корзина и промокоды</strong><span>Расчёт суммы через reduce, сохранение в localStorage и скидки STUDY10 и DESK500.</span></li>
+          <li><strong>Быстрое оформление</strong><span>Проверка формы заявки на клиенте, сохранение черновика и выбор товара из каталога.</span></li>
         </ul>
       </div>
     </section>
@@ -63,74 +80,40 @@
       <div class="container">
         <div class="section-heading">
           <h2>Популярные товары</h2>
-          <a href="catalog.html">Весь каталог</a>
+          <a href="catalog.html">Весь каталог (10 товаров)</a>
         </div>
-        <div class="product-grid">
-          <article class="product-card" data-category="keyboard" data-price="5990">
-            <img class="product-card__image" src="images/keyboard.svg" alt="Механическая клавиатура Keyra K1"
-                 width="800" height="500" loading="lazy">
-            <div class="product-card__content">
-              <p class="product-card__category">Клавиатуры</p>
-              <h3 class="product-card__title">Механическая клавиатура Keyra K1</h3>
-              <p class="product-card__text">Формат 75%, тихие переключатели и белая подсветка.</p>
-              <p class="product-card__price">5&nbsp;990&nbsp;₽</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product.html" aria-label="Подробнее: Механическая клавиатура Keyra K1">Подробнее</a>
-                <button class="button" type="button" data-quick-order data-order-url="order.html?product=keyboard"
-                        data-product-name="Механическая клавиатура Keyra K1" aria-label="Заказать: Механическая клавиатура Keyra K1" aria-haspopup="dialog" hidden>Заказать</button>
-              </div>
-            </div>
-          </article>
-          <article class="product-card" data-category="mouse" data-price="2490">
-            <img class="product-card__image" src="images/mouse.svg" alt="Беспроводная мышь Glide M2"
-                 width="800" height="500" loading="lazy">
-            <div class="product-card__content">
-              <p class="product-card__category">Мыши</p>
-              <h3 class="product-card__title">Беспроводная мышь Glide M2</h3>
-              <p class="product-card__text">Тихие кнопки и оптический датчик до 3200 DPI.</p>
-              <p class="product-card__price">2&nbsp;490&nbsp;₽</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product-mouse.html" aria-label="Подробнее: Беспроводная мышь Glide M2">Подробнее</a>
-                <button class="button" type="button" data-quick-order data-order-url="order.html?product=mouse"
-                        data-product-name="Беспроводная мышь Glide M2" aria-label="Заказать: Беспроводная мышь Glide M2" aria-haspopup="dialog" hidden>Заказать</button>
-              </div>
-            </div>
-          </article>
-          <article class="product-card" data-category="mat" data-price="1290">
-            <img class="product-card__image" src="images/mat.svg" alt="Коврик для стола Deskmat L"
-                 width="800" height="500" loading="lazy">
-            <div class="product-card__content">
-              <p class="product-card__category">Коврики</p>
-              <h3 class="product-card__title">Коврик для стола Deskmat L</h3>
-              <p class="product-card__text">Поверхность 80 × 30 см, прошитые края и нескользящая основа.</p>
-              <p class="product-card__price">1&nbsp;290&nbsp;₽</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product-mat.html" aria-label="Подробнее: Коврик для стола Deskmat L">Подробнее</a>
-                <button class="button" type="button" data-quick-order data-order-url="order.html?product=mat"
-                        data-product-name="Коврик для стола Deskmat L" aria-label="Заказать: Коврик для стола Deskmat L" aria-haspopup="dialog" hidden>Заказать</button>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div class="product-grid" id="popular-grid"></div>
+        <noscript><p class="info-block">Для отображения каталога и корзины включите JavaScript.</p></noscript>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p><strong>ShopProject</strong> · Учебный магазин</p>
+      <p><strong>ShopProject</strong> · Учебный интернет-магазин (КР №4)</p>
       <p>Аксессуары для рабочего места</p>
     </div>
   </footer>
 
-  <dialog class="order-dialog" id="quick-order" aria-labelledby="quick-title" aria-describedby="quick-product">
-    <h2 id="quick-title">Быстрая заявка</h2>
-    <p id="quick-product"></p>
+  <dialog class="order-dialog product-modal" id="product-modal" aria-labelledby="modal-title">
+    <div class="product-modal__head">
+      <div>
+        <p class="product-card__category" id="modal-category"></p>
+        <h2 id="modal-title"></h2>
+      </div>
+      <button class="button button--secondary button--small" id="modal-close" type="button" aria-label="Закрыть окно">Закрыть</button>
+    </div>
+    <div class="product-modal__meta">
+      <span class="status-badge" id="modal-availability"></span>
+      <span class="product-card__rating" id="modal-rating"></span>
+    </div>
+    <img class="product-modal__image" id="modal-image" src="images/keyboard.svg" alt="" width="800" height="500">
+    <p class="product-details__text" id="modal-description"></p>
+    <ul class="product-modal__specs" id="modal-specs"></ul>
+    <p class="product-details__price" id="modal-price"></p>
     <div class="form-actions">
-      <a class="button" id="quick-order-link" href="order.html">Перейти к заявке</a>
-      <form method="dialog">
-        <button class="button button--secondary" type="submit" autofocus>Закрыть</button>
-      </form>
+      <button class="button" id="modal-add-cart" type="button">В корзину</button>
+      <a class="button button--secondary" id="modal-details-link" href="product.html">Страница товара</a>
     </div>
   </dialog>
 </body>

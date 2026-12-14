@@ -7,6 +7,11 @@
   <title>Контакты | ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -16,19 +21,29 @@
       <a class="site-header__logo" href="index.html">
         <span class="brand-mark" aria-hidden="true">S</span>ShopProject
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
-        <span class="nav-toggle__icon" aria-hidden="true"></span> Меню
-      </button>
+      <div class="site-header__controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span class="nav-toggle__icon" aria-hidden="true"></span> Меню
+        </button>
+      </div>
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
           <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li>
+            <a class="site-nav__link" href="cart.html">
+              Корзина <span class="nav-badge" data-cart-count hidden>0</span>
+            </a>
+          </li>
           <li><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li><a class="site-nav__link" href="contacts.html" aria-current="page">Контакты</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
+  <p class="page-notice" id="page-notice" role="status" aria-live="polite" hidden></p>
 
   <main id="main-content" tabindex="-1">
     <div class="container section">
@@ -60,24 +75,26 @@
         <h2 id="feedback-title">Обратная связь</h2>
         <p id="contact-note">Проверьте форму на тестовых данных. Поля со знаком * обязательны.</p>
         <div class="form-panel">
-          <form class="form-grid" data-demo-form aria-describedby="contact-note"
-                data-success="Сообщение проверено. Данные никуда не отправлены.">
+          <form class="form-grid" id="contact-form" novalidate aria-describedby="contact-note">
             <div class="form-field">
               <label for="contact-name">Имя *</label>
-              <input id="contact-name" name="name" type="text" autocomplete="given-name" required minlength="2">
+              <input id="contact-name" name="name" type="text" autocomplete="given-name" placeholder="Например, Савелий">
+              <p class="field-error" data-error-for="name" role="alert"></p>
             </div>
             <div class="form-field">
               <label for="contact-email">E-mail *</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="student@example.ru">
+              <p class="field-error" data-error-for="email" role="alert"></p>
             </div>
             <div class="form-field form-field--wide">
               <label for="contact-message">Сообщение *</label>
-              <textarea id="contact-message" name="message" rows="4" required></textarea>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Минимум 10 символов"></textarea>
+              <p class="field-error" data-error-for="message" role="alert"></p>
             </div>
             <div class="form-actions form-field--wide">
-              <button class="button" type="submit" disabled>Проверить сообщение</button>
+              <button class="button" type="submit">Отправить сообщение</button>
             </div>
-            <p class="form-status form-field--wide" role="status"></p>
+            <p class="form-status-box form-field--wide" id="contact-status" role="status" hidden></p>
           </form>
           <noscript><p>Для проверки сообщения включите JavaScript.</p></noscript>
         </div>
@@ -87,7 +104,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p><strong>ShopProject</strong> · Учебный магазин</p>
+      <p><strong>ShopProject</strong> · Учебный интернет-магазин (КР №4)</p>
       <p>Аксессуары для рабочего места</p>
     </div>
   </footer>

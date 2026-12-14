@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Корзина покупок учебного интернет-магазина ShopProject с расчётом суммы и промокодами.">
+  <title>Корзина | ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">К основному содержимому</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>ShopProject
+      </a>
+      <div class="site-header__controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span class="nav-toggle__icon" aria-hidden="true"></span> Меню
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li>
+            <a class="site-nav__link" href="cart.html" aria-current="page">
+              Корзина <span class="nav-badge" data-cart-count hidden>0</span>
+            </a>
+          </li>
+          <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <p class="page-notice" id="page-notice" role="status" aria-live="polite" hidden></p>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container section">
+      <nav class="breadcrumbs" aria-label="Путь по сайту">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Корзина</li>
+        </ol>
+      </nav>
+      <div class="page-heading">
+        <h1>Корзина</h1>
+        <p>Выбранные товары сохраняются в localStorage. Доступные промокоды: <strong>STUDY10</strong> (−10%) и <strong>DESK500</strong> (−500 ₽ от 3 000 ₽).</p>
+      </div>
+
+      <section class="info-block empty-state" id="cart-empty" hidden>
+        <h2>Корзина пока пуста</h2>
+        <p>Добавьте товары из каталога, чтобы рассчитать итоговую стоимость заказа.</p>
+        <a class="button" href="catalog.html">Перейти в каталог</a>
+      </section>
+
+      <div class="cart-layout" id="cart-content" hidden>
+        <section class="cart-list" id="cart-list" aria-label="Список товаров в корзине"></section>
+
+        <aside class="cart-summary" aria-labelledby="cart-summary-title">
+          <h2 id="cart-summary-title">Итого</h2>
+          <dl class="summary-rows">
+            <div class="summary-row">
+              <dt>Товаров</dt>
+              <dd id="cart-total-count">0 шт.</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Сумма без скидки</dt>
+              <dd id="cart-subtotal">0 ₽</dd>
+            </div>
+            <div class="summary-row summary-row--discount" id="cart-discount-row" hidden>
+              <dt>Скидка</dt>
+              <dd id="cart-discount"></dd>
+            </div>
+            <div class="summary-row summary-row--total">
+              <dt>К оплате</dt>
+              <dd id="cart-final-total">0 ₽</dd>
+            </div>
+          </dl>
+
+          <form class="promo-form" id="promo-form" novalidate>
+            <div class="form-field">
+              <label for="promo-input">Промокод</label>
+              <div class="promo-form__row">
+                <input id="promo-input" type="text" placeholder="STUDY10 или DESK500">
+                <button class="button button--secondary" type="submit">Применить</button>
+              </div>
+            </div>
+            <p class="promo-status" id="promo-status" role="status"></p>
+            <button class="button button--ghost button--small" id="promo-reset" type="button" hidden>Снять промокод</button>
+          </form>
+
+          <div class="cart-summary__actions">
+            <a class="button" href="order.html?from=cart">Оформить заявку</a>
+            <button class="button button--secondary" id="cart-clear" type="button">Очистить корзину</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p><strong>ShopProject</strong> · Учебный интернет-магазин (КР №4)</p>
+      <p>Аксессуары для рабочего места</p>
+    </div>
+  </footer>
+</body>
+</html>

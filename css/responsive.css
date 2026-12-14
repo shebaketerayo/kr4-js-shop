@@ -21,6 +21,11 @@
 
   .site-nav {
     flex-basis: auto;
+    order: 1;
+  }
+
+  .site-header__controls {
+    order: 2;
   }
 
   .site-nav__list {
@@ -104,6 +109,17 @@
 
   .product-specs {
     max-width: 52rem;
+  }
+
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .cart-item {
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    align-items: center;
   }
 }
 
