@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Подставка для ноутбука Stand Air</title>
+  <desc id="desc">Схематичное изображение складной алюминиевой подставки для ноутбука на светлом фоне</desc>
+  <rect width="800" height="500" fill="#eef5ff"/>
+  <ellipse cx="400" cy="415" rx="260" ry="22" fill="#c9d6e8"/>
+  <path d="M210 385 L590 385 L560 405 L240 405 Z" fill="#003f86"/>
+  <path d="M250 385 L370 180 L415 180 L300 385 Z" fill="#0057b8"/>
+  <path d="M550 385 L430 180 L385 180 L500 385 Z" fill="#003f86"/>
+  <rect x="200" y="160" width="400" height="28" rx="12" transform="rotate(-14 400 174)" fill="#003f86" stroke="#0057b8" stroke-width="4"/>
+  <rect x="230" y="166" width="340" height="10" rx="5" transform="rotate(-14 400 174)" fill="#eef5ff"/>
+  <circle cx="395" cy="182" r="14" fill="#f2b84b"/>
+</svg>

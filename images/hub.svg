@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">USB-C хаб DeskHub 7-in-1</title>
+  <desc id="desc">Схематичное изображение компактного USB-C хаба с кабелем и разъёмами на светлом фоне</desc>
+  <rect width="800" height="500" fill="#eef5ff"/>
+  <ellipse cx="420" cy="395" rx="250" ry="22" fill="#c9d6e8"/>
+  <path d="M120 260 C165 260 185 260 225 260" fill="none" stroke="#003f86" stroke-width="14" stroke-linecap="round"/>
+  <rect x="92" y="242" width="42" height="36" rx="8" fill="#0057b8"/>
+  <rect x="74" y="250" width="22" height="20" rx="4" fill="#f2b84b"/>
+  <rect x="225" y="195" width="430" height="130" rx="24" fill="#003f86" stroke="#0057b8" stroke-width="4"/>
+  <rect x="260" y="238" width="56" height="44" rx="8" fill="#ffffff"/>
+  <rect x="334" y="238" width="56" height="44" rx="8" fill="#ffffff"/>
+  <rect x="408" y="238" width="56" height="44" rx="8" fill="#ffffff"/>
+  <rect x="482" y="244" width="66" height="32" rx="10" fill="#0057b8"/>
+  <rect x="568" y="246" width="52" height="28" rx="14" fill="#f2b84b"/>
+  <circle cx="634" cy="220" r="7" fill="#eef5ff"/>
+</svg>
